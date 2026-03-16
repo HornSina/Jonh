@@ -1,0 +1,396 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nguyen Duc Thang – UX/UI Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --dark: #0d0d1a;
+    --dark2: #13132a;
+    --purple-deep: #2a1b5e;
+    --purple-mid: #5b3fba;
+    --purple-light: #7c5bd4;
+    --purple-glow: #a57fff;
+    --violet: #6e42d3;
+    --accent: #c084fc;
+    --teal: #4de8d0;
+    --white: #f5f0ff;
+    --muted: #9d91c4;
+    --card-bg: rgba(255,255,255,0.04);
+    --card-border: rgba(255,255,255,0.08);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    background-repeat: repeat;
+    background-size: 200px;
+    pointer-events: none;
+    z-index: 0;
+    opacity: .5;
+  }
+
+  /* --- REVEAL ANIMATION CSS --- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.9s cubic-bezier(0.17, 0.55, 0.55, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.3s; }
+  /* ---------------------------- */
+
+  .page-wrap {
+    position: relative;
+    z-index: 1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 48px 24px 80px;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: .25;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width: 400px; height: 400px; background: #5b3fba; top: -80px; right: -80px; animation: float1 8s ease-in-out infinite; }
+  .orb-2 { width: 300px; height: 300px; background: #4de8d0; bottom: 20%; left: -100px; animation: float2 10s ease-in-out infinite; }
+  .orb-3 { width: 250px; height: 250px; background: #c084fc; top: 55%; right: -60px; animation: float1 12s ease-in-out infinite reverse; }
+
+  @keyframes float1 { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-30px)} }
+  @keyframes float2 { 0%,100%{transform:translateY(0) translateX(0)} 50%{transform:translateY(-20px) translateX(20px)} }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: 24px;
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    padding: 36px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .about-card {
+    background: linear-gradient(145deg, #1a0f42 0%, #0f0a2e 60%, #1a1040 100%);
+    border-color: rgba(100,70,220,.3);
+  }
+
+  .about-content { display: flex; gap: 28px; align-items: flex-start; position: relative; }
+  .about-text { flex: 1; }
+
+  .section-badge {
+    display: inline-block;
+    background: linear-gradient(90deg, var(--purple-mid), var(--purple-light));
+    border-radius: 10px;
+    padding: 8px 22px;
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #fff;
+    margin-bottom: 22px;
+  }
+
+  .about-text p {
+    font-size: .88rem;
+    line-height: 1.75;
+    color: #c5bce8;
+    margin-bottom: 12px;
+  }
+  .label { color: var(--accent); font-weight: 500; }
+
+  .photo-frame {
+    flex-shrink: 0;
+    width: 160px;
+    height: 190px;
+    border-radius: 70px 70px 70px 30px;
+    overflow: hidden;
+    border: 2px solid rgba(165,127,255,.35);
+    background: linear-gradient(180deg, #2a3a6e, #1a1060);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+
+  .contact-section { margin-top: 22px; }
+  .contact-section h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 14px;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .contact-link {
+    text-decoration: none;
+    color: #c5bce8;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: .8rem;
+    transition: transform 0.2s;
+  }
+
+  .contact-link:hover { transform: translateX(5px); color: var(--white); }
+
+  .contact-icon {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .ci-gmail { background: #ea4335; }
+  .ci-phone { background: var(--purple-mid); }
+  .ci-telegram { background: #0088cc; }
+  .contact-icon svg { width: 14px; height: 14px; fill: #fff; }
+
+  .skills-card {
+    background: linear-gradient(145deg, #2a1b6e 0%, #1e1455 100%);
+    border-color: rgba(110,66,211,.3);
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 28px;
+  }
+
+  .skill-section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    font-style: italic;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .tech-icons { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tech-icon {
+    width: 44px; height: 44px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: .65rem;
+    font-weight: 700;
+    color: #fff;
+  }
+
+  .ti-figma { background: linear-gradient(135deg,#f24e1e,#ff7262,#a259ff,#1abcfe,#0acf83); }
+  .ti-pr { background: #00005b; border: 1px solid #9999ff; }
+  .ti-ae { background: #00005b; border: 1px solid #99a7ff; }
+  .ti-ai { background: #300; border: 1px solid #ff9a00; }
+  .ti-id { background: #300050; border: 1px solid #ff3af2; }
+  .ti-ps { background: #001e36; border: 1px solid #31a8ff; }
+
+  .tag {
+    background: rgba(255,255,255,.06);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    padding: 5px 13px;
+    font-size: .78rem;
+    color: #d4cdf0;
+    margin: 0 8px 8px 0;
+    display: inline-block;
+  }
+
+  .skill-item {
+    font-size: .82rem;
+    color: #c5bce8;
+    padding: 4px 0;
+    border-bottom: 1px solid rgba(255,255,255,.05);
+    display: block;
+  }
+
+  .bottom-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+
+  .mini-card {
+    background: linear-gradient(145deg, rgba(42,27,110,.8), rgba(30,20,85,.8));
+    border: 1px solid rgba(110,66,211,.25);
+    border-radius: 20px;
+    padding: 24px;
+    backdrop-filter: blur(16px);
+  }
+
+  .lang-name { font-size: .82rem; color: #c5bce8; margin-bottom: 5px; display: flex; justify-content: space-between; }
+  .lang-bar { height: 5px; border-radius: 3px; background: rgba(255,255,255,.1); overflow: hidden; margin-bottom: 12px; }
+  .lang-fill { height: 100%; background: linear-gradient(90deg, var(--purple-mid), var(--accent)); }
+
+  @media(max-width: 560px) {
+    .about-content { flex-direction: column-reverse; }
+    .photo-frame { width: 100%; height: 200px; }
+    .skills-grid, .bottom-grid, .contact-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="page-wrap">
+
+  <div class="card about-card">
+    <div class="section-badge">About me</div>
+
+    <div class="about-content">
+      <div class="about-text">
+        <p>Hi!</p>
+        <p>My name is <strong>Horn Sina</strong><br/>
+        I am a <span class="label">UX/UI Designer</span> based in Cambodia</p>
+        <p class="reveal"><span class="label">Objective:</span> Challenge myself in a new environment to learn, develop, and contribute more to the company with my abilities.</p>
+      </div>
+
+      <div class="photo-frame reveal delay-1">
+        <svg viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+           <div class="photo-frame">
+           <img src="/sina.png" alt="Profile" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+           </div>
+          <ellipse cx="40" cy="50" rx="18" ry="20" fill="rgba(165,127,255,.35)"/>
+          <path d="M10 95 Q10 60 40 60 Q70 60 70 95" fill="rgba(165,127,255,.2)"/>
+        </svg>
+      </div>
+    </div>
+
+    <div class="contact-section">
+      <h3>Contact</h3>
+      <div class="contact-grid">
+        <a href="mailto:thangndhe180978@gmail.com" class="contact-link">
+          <span class="contact-icon ci-gmail">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </span>
+          hornsina474@gmail.com
+        </a>
+        <a href="tel:0397186247" class="contact-link">
+          <span class="contact-icon ci-phone">
+            <svg viewBox="0 0 24 24"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
+          </span>
+          087 470 138
+        </a>
+        <a href="https://t.me/thngnguync20" target="_blank" class="contact-link">
+          <span class="contact-icon ci-telegram">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm4.64 6.8c-.15 1.58-.8 5.42-1.13 7.19-.14.75-.42 1-.68 1.03-.58.05-1.02-.38-1.58-.75-.88-.58-1.38-.94-2.23-1.5-.99-.65-.35-1.01.22-1.59.15-.15 2.71-2.48 2.76-2.69a.2.2 0 00-.05-.18c-.06-.05-.14-.03-.21-.02-.09.02-1.49.95-4.22 2.79-.4.27-.76.41-1.08.4-.36-.01-1.04-.2-1.55-.37-.63-.2-1.12-.31-1.08-.66.02-.18.27-.36.74-.55 2.92-1.27 4.86-2.11 5.83-2.51 2.78-1.16 3.35-1.36 3.73-1.36.08 0 .27.02.39.12.1.08.13.19.14.27-.01.06.01.24 0 .38z"/></svg>
+          </span>
+          Telegram: @HornSina
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="card skills-card reveal">
+    <div class="skills-grid">
+      <div>
+        <div class="skill-section-title">Education</div>
+        <p style="font-size: .85rem; color: #c5bce8;">The University of cambodia– Information Technology </p>
+        <div style="margin-top: 20px;">
+          <div class="skill-section-title">Technical skill</div>
+          <div class="tech-icons">
+            <div class="tech-icon ti-figma">Fig</div>
+            <div class="tech-icon ti-pr">Pr</div>
+            <div class="tech-icon ti-ae">Ae</div>
+            <div class="tech-icon ti-ai">Ai</div>
+            <div class="tech-icon ti-id">Id</div>
+            <div class="tech-icon ti-ps">Ps</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="skill-section-title">Soft skill</div>
+        <span class="tag">Teamwork</span>
+        <span class="tag">Communication</span>
+        <div style="margin-top: 20px;">
+          <div class="skill-section-title">Skill set</div>
+          <span class="skill-item">Web Design</span>
+          <span class="skill-item">App Design</span>
+          <span class="skill-item">Prototyping</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="bottom-grid">
+    <div class="mini-card reveal delay-1">
+      <div class="skill-section-title">Interest</div>
+      <span class="tag" style="color:var(--accent)">Design Trends</span>
+      <span class="tag" style="color:var(--accent)">Technology</span>
+      <span class="tag" style="color:var(--accent)">Programing</span>
+      <span class="tag" style="color:var(--accent)">Reading</span>
+    </div>
+    <div class="mini-card reveal delay-2">
+      <div class="skill-section-title">Language</div>
+      <div class="lang-name"><span>khmer</span><span>Native</span></div>
+      <div class="lang-bar"><div class="lang-fill" style="width:100%"></div></div>
+      <div class="lang-name"><span>English</span><span>Pre-inter</span></div>
+      <div class="lang-bar"><div class="lang-fill" style="width:45%"></div></div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const reveals = document.querySelectorAll('.reveal');
+
+    const observerOptions = {
+      threshold: 0.15, // Trigger when 15% of the element is visible
+      rootMargin: "0px 0px -50px 0px" // Slightly before it reaches the bottom
+    };
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+          // Once it has revealed, we can stop observing it
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, observerOptions);
+
+    reveals.forEach(el => revealObserver.observe(el));
+  });
+</script>
+
+</body>
+</html>
